@@ -28,21 +28,33 @@ These are the softwares you need to install before getting started.
   
 1. Clone This Repository
    ```sh
-   https://github.com/Sameer092/WittyNewsWire.git
+   git clone https://github.com/Sameer092/WittyNewsWire.git
+   ```
 
 2. Navigate to the Project Directory:
    ```sh
-   cd news-app
+   cd WittyNewsWire
+   ```
 
 3. Install Dependencies:
    ```sh
    npm install
-   
-4. Start the Development Server:
+   ```
+
+4. Add Your NewsAPI Key:
+
+   Get a free key at [newsapi.org](https://newsapi.org/register), then copy the example file and paste your key into `.env`:
+   ```sh
+   cp .env.example .env
+   ```
+   `.env` is ignored by git, so the key never ends up in the repository.
+
+5. Start the Development Server:
    ```sh
    npm start
-   
-5. View the App:
+   ```
+
+6. View the App:
 
    Open your web browser and visit http://localhost:3000 to view the News App.
 
@@ -55,6 +67,7 @@ These are the softwares you need to install before getting started.
    
    ```sh
    npm run build
+   ```
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 

@@ -3,6 +3,7 @@ import Newitems from './Newitems'
 import Spinner from './Spinner';
 import PropTypes from 'prop-types'
 import InfiniteScroll from "react-infinite-scroll-component";
+import { NEWS_API_KEY } from '../newsApi';
 
 const News = (props) => {
 
@@ -21,7 +22,7 @@ const News = (props) => {
 
     const updateNews = async () => {
         props.setProgress(10)
-        let url = `https://newsapi.org/v2/top-headlines?country=${props.country}&category=${props.category}&apiKey=beb83bdf637a41b38edda08dbcafd004&page=${page}&pageSize=${props.pageSize}`
+        let url = `https://newsapi.org/v2/top-headlines?country=${props.country}&category=${props.category}&apiKey=${NEWS_API_KEY}&page=${page}&pageSize=${props.pageSize}`
         setLoading(true)
         let data = await fetch(url)
         props.setProgress(40)
@@ -42,7 +43,7 @@ const News = (props) => {
 
 
     const fetchMoreData = async () => {
-        let url = `https://newsapi.org/v2/top-headlines?country=${props.country}&category=${props.category}&apiKey=beb83bdf637a41b38edda08dbcafd004&page=${page + 1}&pageSize=${props.pageSize}`
+        let url = `https://newsapi.org/v2/top-headlines?country=${props.country}&category=${props.category}&apiKey=${NEWS_API_KEY}&page=${page + 1}&pageSize=${props.pageSize}`
         setPage(page + 1)
         let data = await fetch(url)
         let parsedData = await data.json()
