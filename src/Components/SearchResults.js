@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import Newitems from './Newitems';
 import Spinner from './Spinner';
 import { useLocation } from 'react-router-dom';
+import { NEWS_API_KEY } from '../newsApi';
 
 const SearchResults = (props) => {
     const [articles, setArticles] = useState([]);
@@ -14,7 +15,7 @@ const SearchResults = (props) => {
         props.setProgress(10);
         let url = `https://newsapi.org/v2/everything?q=${encodeURIComponent(
             searchQuery
-        )}&apiKey=beb83bdf637a41b38edda08dbcafd004`;
+        )}&apiKey=${NEWS_API_KEY}`;
         setLoading(true);
         let data = await fetch(url);
         props.setProgress(40);
